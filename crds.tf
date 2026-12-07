@@ -21,7 +21,7 @@ module "crds" {
   helm_enabled                    = var.crds_helm_enabled != null ? var.crds_helm_enabled : lookup(local.crds, "helm_enabled", null)
   helm_release_name               = local.crds_name
   helm_chart_name                 = var.crds_helm_chart_name != null ? var.crds_helm_chart_name : lookup(local.crds, "helm_chart_name", local.crds.name)
-  helm_chart_version              = var.crds_helm_chart_version != null ? var.crds_helm_chart_version : local.crds.helm_chart_version
+  helm_chart_version              = var.crds_helm_chart_version != null ? var.crds_helm_chart_version : lookup(local.crds, "helm_chart_version", null)
   helm_atomic                     = var.crds_helm_atomic != null ? var.crds_helm_atomic : lookup(local.crds, "helm_atomic", null)
   helm_cleanup_on_fail            = var.crds_helm_cleanup_on_fail != null ? var.crds_helm_cleanup_on_fail : lookup(local.crds, "helm_cleanup_on_fail", null)
   helm_create_namespace           = var.crds_helm_create_namespace != null ? var.crds_helm_create_namespace : lookup(local.crds, "helm_create_namespace", null)
@@ -43,7 +43,7 @@ module "crds" {
   helm_repo_cert_file             = var.crds_helm_repo_cert_file != null ? var.crds_helm_repo_cert_file : lookup(local.crds, "helm_repo_cert_file", null)
   helm_repo_key_file              = var.crds_helm_repo_key_file != null ? var.crds_helm_repo_key_file : lookup(local.crds, "helm_repo_key_file", null)
   helm_repo_password              = var.crds_helm_repo_password != null ? var.crds_helm_repo_password : lookup(local.crds, "helm_repo_password", null)
-  helm_repo_url                   = var.crds_helm_repo_url != null ? var.crds_helm_repo_url : local.crds.helm_repo_url
+  helm_repo_url                   = var.crds_helm_repo_url != null ? var.crds_helm_repo_url : lookup(local.crds, "helm_repo_url", null)
   helm_repo_username              = var.crds_helm_repo_username != null ? var.crds_helm_repo_username : lookup(local.crds, "helm_repo_username", null)
   helm_reset_values               = var.crds_helm_reset_values != null ? var.crds_helm_reset_values : lookup(local.crds, "helm_reset_values", null)
   helm_reuse_values               = var.crds_helm_reuse_values != null ? var.crds_helm_reuse_values : lookup(local.crds, "helm_reuse_values", null)
